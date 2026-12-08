@@ -562,7 +562,7 @@ module.exports = grammar({
       ),
 
     // TuplePattern, D 2.114 (DIP1053): ( TuplePatternComponents )
-    tuple_pattern: ($) => seq("(", commaSep1($.tuple_pattern_component), ")"),
+    tuple_pattern: ($) => seq("(", tupleComponents($.tuple_pattern_component), ")"),
 
     tuple_pattern_component: ($) =>
       prec.dynamic(
@@ -1179,7 +1179,6 @@ module.exports = grammar({
         $._primary_expr,
         $.unary_expression,
         $.new_expression,
-        $.delete_expression,
         $.assert_expression,
         $.cast_expression,
         $.throw_expression,
@@ -1218,8 +1217,6 @@ module.exports = grammar({
         seq($.shared, $.inout),
       ),
 
-    delete_expression: ($) => prec.left(seq($.delete, $._unary_expr)),
-
     throw_expression: ($) => prec.left(seq($.throw, $._unary_expr)),
 
     //
@@ -1252,17 +1249,31 @@ module.exports = grammar({
         choice(
           seq($.new, $.type),
           seq($.new, $.type, "[", $.expression, "]"),
-          seq($.new, $.type, $.arguments),
+          prec(1, seq($.new, $.type, $.arguments)),
           // placement new, D 2.111: new ( AssignExpression ) Type ...
           seq($.new, "(", $.expression, ")", $.type),
           seq($.new, "(", $.expression, ")", $.type, "[", $.expression, "]"),
-          seq($.new, "(", $.expression, ")", $.type, $.arguments),
+          prec(1, seq($.new, "(", $.expression, ")", $.type, $.arguments)),
           seq(
             $.new,
             $.class,
             optional($.arguments),
             optional($._base_class_list),
             $.aggregate_body,
+          ),
+          // placement new for anonymous classes: new ( buffer ) class { ... }
+          prec(
+            1,
+            seq(
+              $.new,
+              "(",
+              $.expression,
+              ")",
+              $.class,
+              optional($.arguments),
+              optional($._base_class_list),
+              $.aggregate_body,
+            ),
           ),
         ),
       ),
@@ -1562,12 +1573,22 @@ module.exports = grammar({
     if_condition: ($) =>
       seq("(", choice($._expr, $._if_condition_decl), ")"),
 
+    // IfConditionStorageClass: scope | auto | ref | TypeCtor (combinations allowed)
     _if_condition_decl: ($) =>
       choice(
-        seq($.auto, $.identifier, "=", $.expression),
-        seq($.scope, $.identifier, "=", $.expression),
-        seq(repeat1($.type_ctor), $.identifier, "=", $.expression),
-        seq($.type, $.identifier, "=", $.expression), // type constructors already bound to type
+        seq(
+          repeat1(choice($.scope, $.auto, $.ref, $.type_ctor)),
+          $.identifier,
+          "=",
+          $.expression,
+        ),
+        seq(
+          repeat(choice($.scope, $.auto, $.ref, $.type_ctor)),
+          $.type,
+          $.identifier,
+          "=",
+          $.expression,
+        ), // type constructors already bound to type
       ),
 
     while_statement: ($) => seq($.while, $.if_condition, $.body),
@@ -1642,7 +1663,7 @@ module.exports = grammar({
       ),
 
     foreach_tuple_pattern: ($) =>
-      seq("(", commaSep1($.foreach_tuple_component), ")"),
+      seq("(", tupleComponents($.foreach_tuple_component), ")"),
 
     foreach_tuple_component: ($) =>
       prec.right(
@@ -2180,17 +2201,11 @@ module.exports = grammar({
           ),
           // D 2.114 (DIP1053): ParameterTuplePattern (= AssignExpression)?
           seq(repeat($.parameter_attribute), $.parameter_tuple_pattern),
-          seq(
-            repeat($.parameter_attribute),
-            $.parameter_tuple_pattern,
-            "=",
-            $._expr,
-          ),
         ),
       ),
 
     parameter_tuple_pattern: ($) =>
-      seq("(", commaSep1($.parameter_tuple_component), ")"),
+      seq("(", tupleComponents($.parameter_tuple_component), ")"),
 
     parameter_tuple_component: ($) =>
       prec.right(
@@ -2643,6 +2658,9 @@ module.exports = grammar({
     [$.storage_class, $.function_literal, $._attribute],
     [$.storage_class, $.synchronized_statement, $._attribute],
     [$.storage_class, $._type2],
+    [$.type],
+    [$.type, $._if_condition_decl],
+    [$.function_literal, $._if_condition_decl],
     [$.tuple_pattern_component, $._parameters, $.parameter_tuple_component],
     [$._qualified_id, $.parameter_tuple_component],
     [$.tuple_pattern_component, $._qualified_id, $._primary_expr, $.parameter_tuple_component],
@@ -2665,6 +2683,13 @@ module.exports = grammar({
     [$._type2, $.parameter_attribute],
   ],
 });
+
+
+// TuplePatternComponents per the D spec: at least one comma is required,
+// so a single component needs a trailing comma: (x,) is a pattern, (x) is not.
+function tupleComponents(rule) {
+  return seq(rule, ",", optional(commaSep1Comma(rule)));
+}
 
 function commaSep1(rule) {
   return seq(rule, repeat(seq(",", rule)));

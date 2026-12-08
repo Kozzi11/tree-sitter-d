@@ -55,10 +55,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -950,10 +946,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -1236,10 +1228,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -1425,10 +1413,6 @@
           },
           {
             "type": "char_literal",
-            "named": true
-          },
-          {
-            "type": "delete_expression",
             "named": true
           },
           {
@@ -1751,10 +1735,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -2053,10 +2033,6 @@
           },
           {
             "type": "char_literal",
-            "named": true
-          },
-          {
-            "type": "delete_expression",
             "named": true
           },
           {
@@ -2579,10 +2555,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -3116,10 +3088,6 @@
         },
         {
           "type": "dchar",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -3697,10 +3665,6 @@
             "named": true
           },
           {
-            "type": "delete_expression",
-            "named": true
-          },
-          {
             "type": "dollar",
             "named": true
           },
@@ -3841,10 +3805,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -4747,10 +4707,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -4868,153 +4824,6 @@
         },
         {
           "type": "void",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "delete_expression",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "assert_expression",
-          "named": true
-        },
-        {
-          "type": "call_expression",
-          "named": true
-        },
-        {
-          "type": "cast_expression",
-          "named": true
-        },
-        {
-          "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
-          "type": "dollar",
-          "named": true
-        },
-        {
-          "type": "false",
-          "named": true
-        },
-        {
-          "type": "float_literal",
-          "named": true
-        },
-        {
-          "type": "function_literal",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "import_expression",
-          "named": true
-        },
-        {
-          "type": "index_expression",
-          "named": true
-        },
-        {
-          "type": "int_literal",
-          "named": true
-        },
-        {
-          "type": "is_expression",
-          "named": true
-        },
-        {
-          "type": "mixin_expression",
-          "named": true
-        },
-        {
-          "type": "new_expression",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "postfix_expression",
-          "named": true
-        },
-        {
-          "type": "primary_expression",
-          "named": true
-        },
-        {
-          "type": "property_expression",
-          "named": true
-        },
-        {
-          "type": "rvalue_expression",
-          "named": true
-        },
-        {
-          "type": "special_keyword",
-          "named": true
-        },
-        {
-          "type": "string_literal",
-          "named": true
-        },
-        {
-          "type": "super",
-          "named": true
-        },
-        {
-          "type": "template_instance",
-          "named": true
-        },
-        {
-          "type": "this",
-          "named": true
-        },
-        {
-          "type": "throw_expression",
-          "named": true
-        },
-        {
-          "type": "traits_expression",
-          "named": true
-        },
-        {
-          "type": "true",
-          "named": true
-        },
-        {
-          "type": "typeid_expression",
-          "named": true
-        },
-        {
-          "type": "typeof_expression",
-          "named": true
-        },
-        {
-          "type": "unary_expression",
           "named": true
         }
       ]
@@ -5392,10 +5201,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "deprecated_attribute",
           "named": true
         },
@@ -5566,10 +5371,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -5726,10 +5527,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -5878,10 +5675,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -6503,10 +6296,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "do",
           "named": true
         },
@@ -6841,10 +6630,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "do",
           "named": true
         },
@@ -7100,10 +6885,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -7275,10 +7056,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -7340,6 +7117,10 @@
         },
         {
           "type": "property_expression",
+          "named": true
+        },
+        {
+          "type": "ref",
           "named": true
         },
         {
@@ -7719,10 +7500,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -8792,10 +8569,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -8955,10 +8728,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -9248,10 +9017,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -9463,10 +9228,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -10186,10 +9947,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -10440,10 +10197,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -10638,10 +10391,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -11062,10 +10811,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -11221,10 +10966,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -11907,10 +11648,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -12109,10 +11846,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -12280,10 +12013,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -12811,10 +12540,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -13840,10 +13565,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -14587,10 +14308,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -14765,10 +14482,6 @@
             "named": true
           },
           {
-            "type": "delete_expression",
-            "named": true
-          },
-          {
             "type": "dollar",
             "named": true
           },
@@ -14916,10 +14629,6 @@
           },
           {
             "type": "char_literal",
-            "named": true
-          },
-          {
-            "type": "delete_expression",
             "named": true
           },
           {
@@ -15074,10 +14783,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {
@@ -15756,10 +15461,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "dollar",
           "named": true
         },
@@ -16189,10 +15890,6 @@
           "named": true
         },
         {
-          "type": "delete_expression",
-          "named": true
-        },
-        {
           "type": "deprecated_attribute",
           "named": true
         },
@@ -16554,6 +16251,10 @@
           "named": true
         },
         {
+          "type": "ref",
+          "named": true
+        },
+        {
           "type": "scope",
           "named": true
         },
@@ -16621,10 +16322,6 @@
         },
         {
           "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "delete_expression",
           "named": true
         },
         {

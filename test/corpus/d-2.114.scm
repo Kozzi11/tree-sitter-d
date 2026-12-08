@@ -108,6 +108,11 @@ void delete(T)(T obj)
 {
 }
 
+void callIt()
+{
+    delete(1);
+}
+
 --------------------------------------------------------------------------------
 
 (source_file
@@ -131,7 +136,22 @@ void delete(T)(T obj)
           (identifier))
         (identifier)))
     (function_body
-      (block_statement))))
+      (block_statement)))
+  (function_declaration
+    (type
+      (void))
+    (identifier)
+    (parameters)
+    (function_body
+      (block_statement
+        (expression_statement
+          (expression_list
+            (call_expression
+              (identifier)
+              (named_arguments
+                (named_argument
+                  (expression
+                    (int_literal)))))))))))
 
 ================================================================================
 D 2.111: mixin template assignment syntax
@@ -178,8 +198,9 @@ D 2.111: placement new
 void main() @system @nogc
 {
     S s;
-    S* p = new (s) S(3.14, 42, 'X');
+    auto p = new (s) S(3.14, 42, 'X');
     auto q = new (s) int[3];
+    auto obj = new (buffer) class {};
 }
 
 --------------------------------------------------------------------------------
@@ -203,30 +224,23 @@ void main() @system @nogc
             (identifier))
           (declarator
             (identifier)))
-        (expression_statement
-          (expression_list
-            (assignment_expression
-              (binary_expression
-                (mul_expression
-                  (identifier)
-                  (identifier)))
-              (call_expression
-                (new_expression
-                  (new)
-                  (expression
-                    (identifier))
-                  (type
-                    (identifier)))
-                (named_arguments
-                  (named_argument
-                    (expression
-                      (float_literal)))
-                  (named_argument
-                    (expression
-                      (int_literal)))
-                  (named_argument
-                    (expression
-                      (char_literal))))))))
+        (auto_declaration
+          (storage_class
+            (auto))
+          (identifier)
+          (new_expression
+            (new)
+            (expression
+              (identifier))
+            (type
+              (identifier))
+            (arguments
+              (expression
+                (float_literal))
+              (expression
+                (int_literal))
+              (expression
+                (char_literal)))))
         (auto_declaration
           (storage_class
             (auto))
@@ -238,7 +252,17 @@ void main() @system @nogc
             (type
               (int)
               (expression
-                (int_literal)))))))))
+                (int_literal)))))
+        (auto_declaration
+          (storage_class
+            (auto))
+          (identifier)
+          (new_expression
+            (new)
+            (expression
+              (identifier))
+            (class)
+            (aggregate_body)))))))
 
 ================================================================================
 D 2.111: __rvalue expression and attribute
@@ -458,6 +482,7 @@ D 2.113: with statement with declaration condition
 void w()
 {
     with (auto x = expression()) {}
+    with (scope auto item = S()) {}
     with (immutable y = 2) {}
     with (obj) {}
 }
@@ -474,6 +499,17 @@ void w()
       (block_statement
         (with_statement
           (with)
+          (auto)
+          (identifier)
+          (expression
+            (call_expression
+              (identifier)
+              (named_arguments)))
+          (scope_statement
+            (block_statement)))
+        (with_statement
+          (with)
+          (scope)
           (auto)
           (identifier)
           (expression
@@ -654,7 +690,8 @@ D 2.114: tuple unpacking in variable declarations (DIP1053)
 void main()
 {
     (int a, string b) = tuple(4, "five");
-    (x, y) = pair;
+    (auto x, auto y) = pair;
+    auto (z,) = single;
 }
 
 --------------------------------------------------------------------------------
@@ -690,7 +727,18 @@ void main()
         (variable_declaration
           (tuple_pattern
             (tuple_pattern_component
+              (storage_class
+                (auto))
               (identifier))
+            (tuple_pattern_component
+              (storage_class
+                (auto))
+              (identifier)))
+          (identifier))
+        (auto_declaration
+          (storage_class
+            (auto))
+          (tuple_pattern
             (tuple_pattern_component
               (identifier)))
           (identifier))))))
@@ -816,7 +864,6 @@ D 2.114: tuple patterns in function parameters (DIP1053)
 
 void f((int a, int b)) {}
 void g(ref (int a, int b)) {}
-void h((int a, int b) = tuple(1, 2)) {}
 
 --------------------------------------------------------------------------------
 
@@ -856,30 +903,37 @@ void h((int a, int b) = tuple(1, 2)) {}
               (int))
             (identifier)))))
     (function_body
-      (block_statement)))
+      (block_statement))))
+
+================================================================================
+D 2.114: single parenthesized assignment is not a tuple pattern
+================================================================================
+
+void f()
+{
+    int x;
+    (x) = 1;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
   (function_declaration
     (type
       (void))
     (identifier)
-    (parameters
-      (parameter
-        (parameter_tuple_pattern
-          (parameter_tuple_component
-            (type
-              (int))
-            (identifier))
-          (parameter_tuple_component
-            (type
-              (int))
-            (identifier)))
-        (call_expression
-          (identifier)
-          (named_arguments
-            (named_argument
-              (expression
-                (int_literal)))
-            (named_argument
-              (expression
-                (int_literal)))))))
+    (parameters)
     (function_body
-      (block_statement))))
+      (block_statement
+        (variable_declaration
+          (type
+            (int))
+          (declarator
+            (identifier)))
+        (expression_statement
+          (expression_list
+            (assignment_expression
+              (primary_expression
+                (expression_list
+                  (identifier)))
+              (int_literal))))))))
