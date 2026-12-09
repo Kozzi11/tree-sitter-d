@@ -78,14 +78,13 @@ extern "C" {
   } while (0)
 
 /// Push a new `element` onto the end of the array.
+// Kept as a comma expression (not do/while) so that array_push remains
+// usable in expression position, e.g. (array_push(&a, 7), consume(&a));
 #define array_push(self, element)                                 \
-  do {                                                            \
-    array__assign_contents(self, _array__grow(                    \
-      (void *)(self)->contents, (self)->size, &(self)->capacity,  \
-      1, array_elem_size(self)                                    \
-    ));                                                           \
-   (self)->contents[(self)->size++] = (element);                  \
-  } while(0)
+  (array__assign_contents(self, _array__grow(                     \
+     (void *)(self)->contents, (self)->size, &(self)->capacity,   \
+     1, array_elem_size(self))),                                  \
+   (self)->contents[(self)->size++] = (element))
 
 /// Increase the array's size by `count` elements.
 /// New elements are zero-initialized.
